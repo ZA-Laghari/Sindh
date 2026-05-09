@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="sd" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ميڊيڪل ڊڪشنري - ذوالفقار دولتاڻي</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a5276;
+            --secondary: #1d8348;
+            --danger: #922b21;
+            --light: #f4f7f6;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #2980b9);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .search-container {
+            margin-top: 15px;
+        }
+
+        #searchInput {
+            width: 90%;
+            max-width: 500px;
+            padding: 15px;
+            border-radius: 30px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            flex: 1;
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 15px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            border-bottom: 6px solid var(--secondary);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+        }
+
+        .card i {
+            font-size: 40px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .card h3 { color: var(--primary); margin: 10px 0; }
+
+        /* Detail Page */
+        #detailView {
+            display: none;
+            background: var(--white);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 25px;
+            box-sizing: border-box;
+        }
+
+        .back-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 15px;
+            border: 1px solid #eee;
+            text-align: right;
+        }
+
+        th { background: var(--primary); color: white; }
+
+        .desi-section {
+            background: #fff9e6;
+            border-right: 6px solid #f1c40f;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .footer-links {
+            margin-top: 15px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover { color: #f1c40f; }
+
+        .copyright {
+            margin-top: 20px;
+            font-size: 14px;
+            opacity: 0.8;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1><i class="fa-solid fa-house-medical"></i> طبي علاج جي مڪمل ڊڪشنري</h1>
+    <div class="search-container">
+        <input type="text" id="searchInput" onkeyup="searchApp()" placeholder="بيماري يا دوا سرچ ڪريو...">
+    </div>
+</header>
+
+<div class="container">
+    <div class="grid" id="mainMenu">
+        <div class="card" onclick="openPage('mida')">
+            <i class="fa-solid fa-stomach"></i>
+            <h3>معدي جا مسئلا</h3>
+            <p>پيٽ جو سور، الٽي، گيس ۽ پيچش</p>
+        </div>
+        <div class="card" onclick="openPage('pain')">
+            <i class="fa-solid fa-hand-holding-medical"></i>
+            <h3>جسماني سور</h3>
+            <p>مٿي، چيلهه، ٽنگون ۽ سنڌن جو سور</p>
+        </div>
+        <div class="card" onclick="openPage('fever')">
+            <i class="fa-solid fa-temperature-high"></i>
+            <h3>بخار ۽ مليريا</h3>
+            <p>مليريا، ٽائفائيڊ ۽ پراڻو بخار</p>
+        </div>
+        <div class="card" onclick="openPage('allergy')">
+            <i class="fa-solid fa-virus"></i>
+            <h3>الرجي ۽ خارش</h3>
+            <p>چمڙي جي خارش ۽ نڪ جي الرجي</p>
+        </div>
+        <div class="card" onclick="openPage('power')">
+            <i class="fa-solid fa-bolt"></i>
+            <h3>طاقت ۽ ڪيلشيم</h3>
+            <p>ڪمزوري ۽ وٽامنز جو علاج</p>
+        </div>
+        <div class="card" onclick="openPage('sugar_bp')">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <h3>شگر ۽ بي پي</h3>
+            <p>بلڊ پريشر، شگر ۽ دل جو علاج</p>
+        </div>
+    </div>
+</div>
+
+<div id="detailView">
+    <button class="back-btn" onclick="closePage()"><i class="fa-solid fa-arrow-right"></i> واپس هلي وڃو</button>
+    <h1 id="pageTitle"></h1>
+    <div id="pageData"></div>
+</div>
+
+<footer>
+    <div class="footer-info">
+        <h3>رابطي لاءِ</h3>
+        <div class="footer-links">
+            <a href="https://wa.me/923133647834" target="_blank"><i class="fa-brands fa-whatsapp"></i> 03133647834</a>
+            <a href="mailto:Zulfiqardoltani@gmail.com"><i class="fa-solid fa-envelope"></i> Zulfiqardoltani@gmail.com</a>
+        </div>
+    </div>
+    <div class="copyright">
+        هن ايب جا سڀئي حقوق <b>ذوالفقار دولتاڻي</b> وٽ محفوظ آهن © 2026
+    </div>
+</footer>
+
+<script>
+    const db = {
+        'mida': {
+            title: "معدي ۽ پيٽ جو مڪمل علاج",
+            meds: [
+                ["Risek 40mg", "تيزابيت ۽ سڙن"], ["Buscopan", "پيٽ جو سور"], ["Flagyl 400", "پيچش ۽ موشن"],
+                ["Gravinate", "الٽي ۽ متل"], ["Gaviscon", "سيني جي جلن"], ["Entamizole", "پيٽ جو انفيڪشن"],
+                ["Nexum 40", "معدي جو السر"], ["Mucaine", "فوري آرام سيرپ"], ["Motilium", "هضم ۽ بک لاء"], ["Imodium", "سخت دست"]
+            ],
+            desi: "وڏڦان (سونف) ۽ جيرو کائڻ سان گيس ختم ٿئي ٿي. پوديني جو قہو پيٽ لاء بهترين آهي."
+        },
+        'pain': {
+            title: "جسماني سور جو علاج",
+            meds: [
+                ["Panadol CF", "مٿي سور ۽ زکام"], ["Voltral 50", "چيلهه جو سور"], ["Caflam", "ڏندن جو سور"],
+                ["Synflex", "سنڌن جو سور"], ["Disprin", "فوري مٿي سور"], ["Nimesulide", "سخت سور لاء"],
+                ["Ponstan", "عورتن جو سور"], ["Surbex-Z", "پٺن جي طاقت"], ["Neurobion", "نسن جو سور"], ["Move Gel", "مالش لاء"]
+            ],
+            desi: "گرم کير ۾ هيڊ (ہلدی) ملائي پيئڻ سان جسم جو سور ختم ٿئي ٿو."
+        },
+        'fever': {
+            title: "بخار ۽ مليريا جو علاج",
+            meds: [
+                ["Arinate", "مليريا جي خاص دوا"], ["Malodar", "مليريا ڪورس"], ["Calpol", "بخار لاهڻ لاء"],
+                ["Novidat", "ٽائفائيڊ لاء"], ["Febrol", "جسم جو ٽوڙ"], ["Fansidar", "مليريا ڪنٽرول"],
+                ["Brufen", "سوڄ ۽ بخار"], ["Ciproxin", "انفيڪشن لاء"], ["Lefumax", "سخت بخار"], ["Paracetamol", "عام بخار"]
+            ],
+            desi: "مليريا ۾ خوباني جو پاڻي ۽ نيم جا پن ڪاڙهي پيئڻ مفيد آهي."
+        },
+        'allergy': {
+            title: "خارش ۽ الرجي جو علاج",
+            meds: [
+                ["Softin", "عام خارش لاء"], ["Rigix", "سخت الرجي"], ["Avil", "الرجيڪ شاٽ"],
+                ["Fexet 120", "نڪ جي الرجي"], ["Zyrtec", "چمڙي جي لالي"], ["Dermovate", "خارش واري ڪريم"],
+                ["Betnovate-N", "چمڙي انفيڪشن"], ["Hydrocortisone", "سوڄ ۽ خارش"], ["Telfast", "دائمي الرجي"], ["Loratadine", "سستي ۽ سٺي دوا"]
+            ],
+            desi: "نيم جي پنن جي پاڻي سان غسل ڪرڻ سان جسم جي خارش ختم ٿئي ٿي."
+        },
+        'power': {
+            title: "ڪيلشيم ۽ طاقت جو علاج",
+            meds: [
+                ["CAC-1000 Plus", "ڪيلشيم ۽ وٽامن سي"], ["Os-Cal", "هڏن جي طاقت"], ["Surbex-Z", "زنڪ ۽ طاقت"],
+                ["Revital", "جسماني ڪمزوري"], ["Sangobion", "رت جي کوٽ"], ["Theragran-M", "ملٽي وٽامنز"],
+                ["Centrum", "مڪمل وٽامن ڪورس"], ["Neurobion Inj", "طاقت جو انجيڪشن"], ["Qalsan", "ٻارن جي ڪيلشيم"], ["Vidaylin", "ٻارن لاء شربت"]
+            ],
+            desi: "روزانو 5 کجورون کائڻ ۽ کير پيئڻ سان بيحد طاقت اچي ٿي."
+        },
+        'sugar_bp': {
+            title: "شگر ۽ بلڊ پريشر جو علاج",
+            meds: [
+                ["Lowplat", "رت پٽڙو ڪرڻ"], ["Exforge", "بي پي ڪنٽرول"], ["Getryl 2mg", "شگر نارمل رکڻ"],
+                ["Glucophage", "شگر جي شروعات"], ["Concor 5mg", "دل جي ڌڙڪڻ"], ["Inderal", "گٻراهٽ لاء"],
+                ["Amaryl", "جديد شگر دوا"], ["Lipiget", "ڪوليسٽرول لاء"], ["Ascard", "دل لاء روزاني گولي"], ["Capoten", "فوري بي پي لاء"]
+            ],
+            desi: "نهاري پيٽ ٿوم کائڻ سان بي پي ۽ شگر ڪنٽرول ۾ رهي ٿي."
+        }
+    };
+
+    function openPage(id) {
+        const item = db[id];
+        document.getElementById('pageTitle').innerHTML = `<i class="fa-solid fa-file-medical"></i> ` + item.title;
+        let html = `<table><tr><th>دوا جو نالو</th><th>استعمال</th></tr>`;
+        item.meds.forEach(m => { html += `<tr><td style="font-weight:bold; color:#1a5276;">${m[0]}</td><td>${m[1]}</td></tr>`; });
+        html += `</table><div class="desi-section"><h3><i class="fa-solid fa-leaf"></i> ديسي نسخو:</h3><p>${item.desi}</p></div>`;
+        document.getElementById('pageData').innerHTML = html;
+        document.getElementById('detailView').style.display = 'block';
+        window.scrollTo(0,0);
+    }
+
+    function closePage() { document.getElementById('detailView').style.display = 'none'; }
+
+    function searchApp() {
+        let input = document.getElementById('searchInput').value.toLowerCase();
+        let cards = document.getElementsByClassName('card');
+        for (let card of cards) {
+            card.style.display = card.innerText.toLowerCase().includes(input) ? "block" : "none";
+        }
+    }
+</script>
+
+</body>
+</html>
